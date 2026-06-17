@@ -70,8 +70,8 @@ def _build_parser() -> argparse.ArgumentParser:
     from cloudai.cli._commands import whoami as _whoami_cmd
 
     parser = _CliArgumentParser(
-        prog="cloudai-cli",
-        description="cloudai-cli — a clonable template for AgentCulture mesh agents.",
+        prog="cloudai",
+        description="cloudai — a clonable template for AgentCulture mesh agents.",
     )
     parser.add_argument(
         "--version",

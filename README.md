@@ -18,8 +18,8 @@ An agent and CLI for invoking and managing cloud AI providers behind one interfa
 ```bash
 uv sync
 uv run pytest -n auto                 # run the test suite
-uv run cloudai-cli whoami  # identity from culture.yaml
-uv run cloudai-cli learn   # self-teaching prompt (add --json)
+uv run cloudai whoami      # identity from culture.yaml
+uv run cloudai learn       # self-teaching prompt (add --json)
 uv run teken cli doctor . --strict    # the agent-first rubric gate CI runs
 ```
 
@@ -40,9 +40,10 @@ error, `3+` reserved.
 
 ## Make it your own
 
-1. Rename the package `cloudai/` and the `cloudai-cli`
-   CLI/dist name throughout `pyproject.toml`, the package, `tests/`,
-   `sonar-project.properties`, and this `README.md`. The name is hard-coded in
+1. Rename all three names — the Python package `cloudai/`, the `cloudai` CLI
+   command (`[project.scripts]`), and the `cloudai-cli` dist name + mesh nick —
+   throughout `pyproject.toml`, the package, `tests/`,
+   `sonar-project.properties`, and this `README.md`. They are hard-coded in
    ~100 places, so list every occurrence first — see the `git grep` discovery
    command in [`CLAUDE.md`](CLAUDE.md), the authoritative rename procedure.
 2. Edit `culture.yaml` with your `suffix` and `backend`.

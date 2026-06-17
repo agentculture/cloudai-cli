@@ -16,7 +16,7 @@ def resolve(path: tuple[str, ...]) -> str:
     raise CliError(
         code=EXIT_USER_ERROR,
         message=f"no explain entry for: {display}",
-        remediation="list entries with: cloudai-cli explain cloudai-cli",
+        remediation="list entries with: cloudai explain cloudai",
     )
 
 
