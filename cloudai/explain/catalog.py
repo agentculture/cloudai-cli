@@ -1,7 +1,8 @@
-"""Markdown catalog for ``cloudai-cli explain <path>``.
+"""Markdown catalog for ``cloudai explain <path>``.
 
-Each entry is verbatim markdown. Keys are command-path tuples. The empty tuple
-and ``("cloudai-cli",)`` both resolve to the root entry.
+Each entry is verbatim markdown. Keys are command-path tuples. The empty tuple,
+``("cloudai",)`` (the command), and ``("cloudai-cli",)`` (the dist/nick alias)
+all resolve to the root entry.
 
 Keep bodies self-contained: an agent reading one entry should get enough
 context without chaining reads.
@@ -10,7 +11,7 @@ context without chaining reads.
 from __future__ import annotations
 
 _ROOT = """\
-# cloudai-cli
+# cloudai
 
 A clonable template for AgentCulture mesh agents. It carries an agent-first CLI
 (cited from the teken `python-cli` reference), a mesh identity (`culture.yaml` +
@@ -20,12 +21,12 @@ buildable/deployable package baseline. Clone it, rename the package, edit
 
 ## Verbs
 
-- `cloudai-cli whoami` — identity probe from `culture.yaml`.
-- `cloudai-cli learn` — structured self-teaching prompt.
-- `cloudai-cli explain <path>` — markdown docs for any noun/verb.
-- `cloudai-cli overview` — descriptive snapshot of the agent.
-- `cloudai-cli doctor` — check the agent-identity invariants.
-- `cloudai-cli cli overview` — describe the CLI surface.
+- `cloudai whoami` — identity probe from `culture.yaml`.
+- `cloudai learn` — structured self-teaching prompt.
+- `cloudai explain <path>` — markdown docs for any noun/verb.
+- `cloudai overview` — descriptive snapshot of the agent.
+- `cloudai doctor` — check the agent-identity invariants.
+- `cloudai cli overview` — describe the CLI surface.
 
 ## Exit-code policy
 
@@ -36,49 +37,49 @@ buildable/deployable package baseline. Clone it, rename the package, edit
 
 ## See also
 
-- `cloudai-cli explain whoami`
-- `cloudai-cli explain doctor`
+- `cloudai explain whoami`
+- `cloudai explain doctor`
 """
 
 _WHOAMI = """\
-# cloudai-cli whoami
+# cloudai whoami
 
 Reports the agent's identity from `culture.yaml`: nick (`suffix`), backend,
 served model, and the package version. Read-only.
 
 ## Usage
 
-    cloudai-cli whoami
-    cloudai-cli whoami --json
+    cloudai whoami
+    cloudai whoami --json
 """
 
 _LEARN = """\
-# cloudai-cli learn
+# cloudai learn
 
 Prints a structured self-teaching prompt covering purpose, command map,
 exit-code policy, `--json` support, and the `explain` pointer.
 
 ## Usage
 
-    cloudai-cli learn
-    cloudai-cli learn --json
+    cloudai learn
+    cloudai learn --json
 """
 
 _EXPLAIN = """\
-# cloudai-cli explain <path>
+# cloudai explain <path>
 
 Prints markdown documentation for any noun/verb path. Unlike `--help` (terse,
 positional), `explain` is global and addressable by path.
 
 ## Usage
 
-    cloudai-cli explain cloudai-cli
-    cloudai-cli explain whoami
-    cloudai-cli explain --json <path>
+    cloudai explain cloudai
+    cloudai explain whoami
+    cloudai explain --json <path>
 """
 
 _OVERVIEW = """\
-# cloudai-cli overview
+# cloudai overview
 
 Read-only descriptive snapshot of the agent: identity (from `culture.yaml`), the
 verb surface, and the sibling-pattern artifacts the template carries. Accepts an
@@ -86,12 +87,12 @@ ignored `target` so a stray path never hard-fails.
 
 ## Usage
 
-    cloudai-cli overview
-    cloudai-cli overview --json
+    cloudai overview
+    cloudai overview --json
 """
 
 _DOCTOR = """\
-# cloudai-cli doctor
+# cloudai doctor
 
 Checks the agent-identity invariants `steward doctor` verifies:
 prompt-file-present and backend-consistency (`claude` → `CLAUDE.md`), plus a
@@ -99,25 +100,28 @@ skills-present check. Exits 1 when unhealthy.
 
 ## Usage
 
-    cloudai-cli doctor
-    cloudai-cli doctor --json
+    cloudai doctor
+    cloudai doctor --json
 """
 
 _CLI = """\
-# cloudai-cli cli
+# cloudai cli
 
 Noun group for CLI-surface introspection. `cli overview` describes the CLI
 itself (distinct from the global `overview`, which describes the agent).
 
 ## Usage
 
-    cloudai-cli cli overview
-    cloudai-cli cli overview --json
+    cloudai cli overview
+    cloudai cli overview --json
 """
 
 
 ENTRIES: dict[tuple[str, ...], str] = {
     (): _ROOT,
+    ("cloudai",): _ROOT,
+    # Back-compat alias: the command is `cloudai`, but the PyPI dist and mesh
+    # nick are `cloudai-cli`, so a reader may address the root by either name.
     ("cloudai-cli",): _ROOT,
     ("whoami",): _WHOAMI,
     ("learn",): _LEARN,

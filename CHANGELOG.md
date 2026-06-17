@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/). This project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-06-18
+
+### Changed
+
+- Reconciled the CLI command name: swept command-surface strings (argparse `prog`, `--help` text, `explain` catalog bodies, `learn` output, README examples) from `cloudai-cli` to `cloudai` — the actual `[project.scripts]` command. `cloudai explain cloudai` now resolves and `teken cli doctor . --strict` passes (was red on `explain_self`). Kept `cloudai-cli` as the PyPI dist name, the mesh nick (`whoami`), and a back-compat `explain` alias; tests updated to match.
+- `/init`: replaced the seed `CLAUDE.md` with a full runtime prompt (naming triple, CLI dispatch / output / error architecture, the `dependencies=[]` + lazy-optional-extra invariant, CI gates, version-bump-every-PR, vendored-skill conventions).
+- Fleshed out `AGENTS.colleague.md` from the generic resident stub into a real cloudai-cli resident prompt (identity, the unbuilt cloud-AI-provider domain, hard invariants, verify-before-finish, PR conventions) — the colleague-backend (`backend: colleague`) analogue of `CLAUDE.md`.
+
 ## [0.3.1] - 2026-06-13
 
 ### Changed
