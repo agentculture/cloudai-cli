@@ -1,6 +1,6 @@
 [project]
 name = "cloudai-cli"
-version = "0.3.2"
+version = "0.4.0"
 description = "An agent and CLI for invoking and managing cloud AI providers behind one interface — Amazon Bedrock today, with room for OpenAI, Google Vertex AI, Azure OpenAI, and other providers."
 readme = "README.md"
 license = "MIT"
